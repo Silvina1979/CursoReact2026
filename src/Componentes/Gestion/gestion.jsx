@@ -7,7 +7,7 @@ import {
 } from "../../Services/productosService.js";
 import ListadoProductos from "../ListadoProductos/listadoProductos";
 import FormularioProducto from "../FormularioProductos/formularioProductos.jsx";
-import styles from "./Gestion.module.css";
+import styles from "./gestion.module.css";
 
 const estadoInicialForm = {
   id: "",
