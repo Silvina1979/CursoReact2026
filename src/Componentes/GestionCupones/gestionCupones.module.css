@@ -1,0 +1,118 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin: 1.5rem auto 2.5rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  gap: 14px;
+}
+
+.formulario h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+}
+
+.campo input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.botones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btnGuardar {
+  flex: 1;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btnCancelar {
+  background-color: #7f8c8d;
+  color: white;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: #ffffff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.info {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editar {
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.eliminar {
+  background-color: #c0392b;
+  color: white;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}

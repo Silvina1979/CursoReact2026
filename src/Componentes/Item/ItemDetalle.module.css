@@ -1,0 +1,75 @@
+/* ItemDetalle.module.css */
+
+.card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.imagen {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.cardTitle h2 {
+  font-size: 24px;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-h);
+  opacity: 0.85;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card p {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+/* Botón 'Volver a Productos' con el diseño de tus botones */
+.card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  margin-top: 12px;
+}
+
+.card a:hover {
+  opacity: 0.9;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+  .card {
+    margin: 20px;
+    padding: 20px;
+  }
+}

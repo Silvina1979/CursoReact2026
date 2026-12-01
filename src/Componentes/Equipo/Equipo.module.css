@@ -1,0 +1,32 @@
+/* Contenedor principal de la sección del equipo */
+.equipoColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #f9fafb;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+/* Estilo para el título "Nuestro Equipo" */
+.columnTitle {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1f2937;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Contenedor de la lista de tarjetas */
+.equipoList {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap; /* Permite que las tarjetas bajen a la siguiente línea si no hay espacio */
+  width: 100%;
+  max-width: 1200px; /* Evita que se estiren demasiado en pantallas gigantes */
+}

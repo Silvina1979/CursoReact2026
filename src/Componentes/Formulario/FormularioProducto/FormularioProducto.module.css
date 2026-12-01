@@ -1,0 +1,82 @@
+.formulario {
+    display: flex;
+    flex-direction: column;
+    max-width: 28rem;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #e7f1dc;
+    border: 2px solid #8DE2D6; /* Usamos el verde agua característico de tu Header */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(141, 226, 214, 0.2); /* Sombra suave con el tono de la app */
+    gap: 18px;
+}
+
+.formulario h3 {
+    text-align: center;
+    color: #213547;
+    margin-bottom: 5px;
+}
+
+.formulario label {
+    font-weight: 600;
+    color: #213547;
+    font-size: 14px;
+    
+}
+
+.formulario input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.formulario input:focus {
+    outline: none;
+    border-color: #646cff; /* Destello de foco armónico */
+}
+
+.formulario button {
+    background-color: #8DE2D6; /* Color principal de tu app */
+    color: #213547;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.formulario button:hover {
+    background-color: #15d662; /* Un tono un poquito más oscuro para el efecto hover */
+}
+
+.formulario button:disabled {
+    background-color: #e0e0e0;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* Ejemplo para contenedores o tarjetas */
+.contenedor {
+  display: flex;
+  flex-direction: column; /* En celulares se muestran apilados hacia abajo */
+  align-items: center;
+  padding: 20px;
+  width: 100%;
+}
+
+/* En pantallas medianas o grandes (computadoras), pasan a organizarse en fila */
+@media (min-width: 768px) {
+  .contenedor {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+  }
+}
