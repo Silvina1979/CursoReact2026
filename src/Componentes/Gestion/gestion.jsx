@@ -25,6 +25,7 @@ function Gestion() {
   const [error, setError] = useState(null);
   const [datosForm, setDatosForm] = useState(estadoInicialForm);
   const [productoAEditar, setProductoAEditar] = useState(null);
+  const [aviso, setAviso] = useState(null); // { texto: "", tipo: "ok" | "error" }
 
   useEffect(() => {
     const cargarProductos = async () => {
@@ -51,6 +52,7 @@ function Gestion() {
   };
 
   const manejarEditar = (producto) => {
+    setAviso(null);
     setProductoAEditar({ ...producto });
     setDatosForm({
       id: producto.id,
@@ -66,10 +68,12 @@ function Gestion() {
   const cancelarEdicion = () => {
     setProductoAEditar(null);
     setDatosForm(estadoInicialForm);
+    setAviso(null);
   };
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    setAviso(null);
 
     const producto = {
       id: datosForm.id.trim(),
@@ -91,7 +95,10 @@ function Gestion() {
       !Number.isInteger(producto.stock) ||
       producto.stock < 0
     ) {
-      alert("Verifique los datos ingresados.");
+      setAviso({
+        texto: "Verifique los datos ingresados.",
+        tipo: "error",
+      });
       return;
     }
 
@@ -104,23 +111,35 @@ function Gestion() {
         );
 
         setProductoAEditar(null);
-        alert("Producto actualizado correctamente.");
+        setAviso({
+          texto: "Producto actualizado correctamente.",
+          tipo: "ok",
+        });
       } else {
         const creado = await crearProducto(producto);
 
         if (!creado) {
-          alert("Ya existe un producto con ese ID.");
+          setAviso({
+            texto: "Ya existe un producto con ese ID.",
+            tipo: "error",
+          });
           return;
         }
 
         setProductos((prev) => [...prev, creado]);
-        alert("Producto creado correctamente.");
+        setAviso({
+          texto: "Producto creado correctamente.",
+          tipo: "ok",
+        });
       }
 
       setDatosForm(estadoInicialForm);
     } catch (err) {
       console.error(err);
-      alert("No se pudo guardar el producto.");
+      setAviso({
+        texto: "No se pudo guardar el producto.",
+        tipo: "error",
+      });
     }
   };
 
@@ -137,13 +156,20 @@ function Gestion() {
       setProductos((prev) => prev.filter((prod) => prod.id !== id));
 
       if (productoAEditar?.id === id) {
-        cancelarEdicion();
+        setProductoAEditar(null);
+        setDatosForm(estadoInicialForm);
       }
 
-      alert("Producto eliminado correctamente.");
+      setAviso({
+        texto: "Producto eliminado correctamente.",
+        tipo: "ok",
+      });
     } catch (err) {
       console.error(err);
-      alert("No se pudo eliminar el producto.");
+      setAviso({
+        texto: "No se pudo eliminar el producto.",
+        tipo: "error",
+      });
     }
   };
 
@@ -155,6 +181,19 @@ function Gestion() {
   return (
     <div className={styles.container}>
       <h2>Gestión de Productos</h2>
+
+      {aviso && (
+        <p
+          style={{
+            padding: "0.65rem 1rem",
+            borderRadius: "6px",
+            color: "#ffffff",
+            backgroundColor: aviso.tipo === "error" ? "#dc2626" : "#0d9488",
+          }}
+        >
+          {aviso.texto}
+        </p>
+      )}
 
       <FormularioProducto
         datosForm={datosForm}

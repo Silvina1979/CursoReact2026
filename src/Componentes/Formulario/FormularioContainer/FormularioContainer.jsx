@@ -10,7 +10,8 @@ function FormularioContainer() {
   });
 
   const [imagenFile, setImagenFile] = useState(null);
-  //const [loading, setLoading] = useState(false);
+  const [aviso, setAviso] = useState(null); // { texto: "", tipo: "ok" | "error" }
+  const [loading, setLoading] = useState(false);
 
   const manejarCambio = (evento) => {
     const { name, value } = evento.target;
@@ -26,25 +27,30 @@ function FormularioContainer() {
   };
 
   const manejarCambioImagen = (evento) => {
-    //if (evento.target.files && evento.target.files.length > 0) {
-    setImagenFile(evento.target.files[0]);
-    //}
+    if (evento.target.files && evento.target.files.length > 0) {
+      setImagenFile(evento.target.files[0]);
+    }
   };
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    setAviso(null);
+
     if (!imagenFile) {
-      alert("Por favor, selecciona una imagen para el producto.");
+      setAviso({
+        texto: "Por favor, seleccioná una imagen para el producto.",
+        tipo: "error",
+      });
       return;
     }
-    //setLoading(true);
+
+    setLoading(true);
 
     const apiKey = import.meta.env.VITE_IMGBB_API_KEY;
     const formData = new FormData();
     formData.append("image", imagenFile);
-    try {
-      console.log("Subiendo imagen a Imgbb...");
 
+    try {
       const respuestaImgbb = await fetch(
         `https://api.imgbb.com/1/upload?key=${apiKey}`,
         {
@@ -55,34 +61,54 @@ function FormularioContainer() {
 
       const datosImgbb = await respuestaImgbb.json();
       if (datosImgbb.success) {
-        console.log("Imagen subida con éxito. URL:", datosImgbb.data.url);
-
         const productoCompleto = {
           ...datosForm,
-          urlImagen: datosImgbb.data.url, // URL obtenida de Imgbb
+          urlImagen: datosImgbb.data.url,
         };
-        console.log("¡Producto completo listo para la API", productoCompleto);
-        //alert("¡Imagen subida con éxito y producto procesado!");
+        console.log("¡Producto completo listo para la API!", productoCompleto);
+        setAviso({
+          texto: "Imagen subida con éxito y producto procesado.",
+          tipo: "ok",
+        });
       } else {
         throw new Error("La subida de la imagen a Imgbb falló.");
       }
     } catch (error) {
       console.error("Error en el proceso de envío:", error);
-      alert("Hubo un error al subir la imagen. Por favor, intenta de nuevo.");
+      setAviso({
+        texto: "Hubo un error al subir la imagen. Intentá de nuevo.",
+        tipo: "error",
+      });
+    } finally {
+      setLoading(false);
     }
-    //finally {
-    //setLoading(false);
-    //}
   };
 
   return (
-    <FormularioProducto
-      datosForm={datosForm}
-      manejarCambio={manejarCambio}
-      manejarEnvio={manejarEnvio}
-      manejarCambioImagen={manejarCambioImagen}
-      //loading={loading}
-    />
+    <div>
+      {aviso && (
+        <p
+          style={{
+            maxWidth: "600px",
+            margin: "1rem auto",
+            padding: "0.65rem 1rem",
+            borderRadius: "6px",
+            color: "#ffffff",
+            backgroundColor: aviso.tipo === "error" ? "#dc2626" : "#0d9488",
+          }}
+        >
+          {aviso.texto}
+        </p>
+      )}
+
+      <FormularioProducto
+        datosForm={datosForm}
+        manejarCambio={manejarCambio}
+        manejarEnvio={manejarEnvio}
+        manejarCambioImagen={manejarCambioImagen}
+        loading={loading}
+      />
+    </div>
   );
 }
 

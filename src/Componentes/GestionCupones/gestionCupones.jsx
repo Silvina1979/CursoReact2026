@@ -19,6 +19,7 @@ function GestionCupones() {
   const [error, setError] = useState(null);
   const [datosForm, setDatosForm] = useState(estadoInicialForm);
   const [cuponAEditar, setCuponAEditar] = useState(null);
+  const [aviso, setAviso] = useState(null); // { texto: "", tipo: "ok" | "error" }
 
   useEffect(() => {
     const cargarCupones = async () => {
@@ -44,6 +45,7 @@ function GestionCupones() {
   };
 
   const manejarEditar = (cupon) => {
+    setAviso(null);
     setCuponAEditar({ ...cupon });
     setDatosForm({
       id: cupon.id,
@@ -55,10 +57,12 @@ function GestionCupones() {
   const cancelarEdicion = () => {
     setCuponAEditar(null);
     setDatosForm(estadoInicialForm);
+    setAviso(null);
   };
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    setAviso(null);
 
     const cupon = {
       id: datosForm.id.trim().toUpperCase(),
@@ -73,7 +77,10 @@ function GestionCupones() {
       cupon.descuento <= 0 ||
       cupon.descuento > 100
     ) {
-      alert("Ingrese un código válido y un descuento entre 1 y 100.");
+      setAviso({
+        texto: "Ingrese un código válido y un descuento entre 1 y 100.",
+        tipo: "error",
+      });
       return;
     }
 
@@ -84,20 +91,32 @@ function GestionCupones() {
           prev.map((c) => (c.id === actualizado.id ? actualizado : c)),
         );
         setCuponAEditar(null);
-        alert("Cupón actualizado correctamente.");
+        setAviso({
+          texto: "Cupón actualizado correctamente.",
+          tipo: "ok",
+        });
       } else {
         const creado = await crearCupon(cupon);
         if (!creado) {
-          alert("Ya existe un cupón con ese código.");
+          setAviso({
+            texto: "Ya existe un cupón con ese código.",
+            tipo: "error",
+          });
           return;
         }
         setCupones((prev) => [...prev, creado]);
-        alert("Cupón creado correctamente.");
+        setAviso({
+          texto: "Cupón creado correctamente.",
+          tipo: "ok",
+        });
       }
       setDatosForm(estadoInicialForm);
     } catch (err) {
       console.error(err);
-      alert("No se pudo guardar el cupón.");
+      setAviso({
+        texto: "No se pudo guardar el cupón.",
+        tipo: "error",
+      });
     }
   };
 
@@ -111,12 +130,19 @@ function GestionCupones() {
       await eliminarCupon(id);
       setCupones((prev) => prev.filter((c) => c.id !== id));
       if (cuponAEditar?.id === id) {
-        cancelarEdicion();
+        setCuponAEditar(null);
+        setDatosForm(estadoInicialForm);
       }
-      alert("Cupón eliminado correctamente.");
+      setAviso({
+        texto: "Cupón eliminado correctamente.",
+        tipo: "ok",
+      });
     } catch (err) {
       console.error(err);
-      alert("No se pudo eliminar el cupón.");
+      setAviso({
+        texto: "No se pudo eliminar el cupón.",
+        tipo: "error",
+      });
     }
   };
 
@@ -128,6 +154,19 @@ function GestionCupones() {
   return (
     <div className={styles.container}>
       <h2>Gestión de Cupones</h2>
+
+      {aviso && (
+        <p
+          style={{
+            padding: "0.65rem 1rem",
+            borderRadius: "6px",
+            color: "#ffffff",
+            backgroundColor: aviso.tipo === "error" ? "#dc2626" : "#0d9488",
+          }}
+        >
+          {aviso.texto}
+        </p>
+      )}
 
       <form onSubmit={manejarEnvio} className={styles.formulario}>
         <h3>{modoEdicion ? "Editar cupón" : "Agregar nuevo cupón"}</h3>
