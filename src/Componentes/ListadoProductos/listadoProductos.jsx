@@ -1,4 +1,4 @@
-import styles from "./ListadoProductos.module.css";
+import styles from "./listadoProductos.module.css";
 
 function ListadoProductos({ productos, onEditar, onEliminar }) {
   if (productos.length === 0) {

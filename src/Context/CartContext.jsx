@@ -17,17 +17,36 @@ export const CartProvider = ({ children }) => {
   // Agregar producto al carrito o incrementar cantidad si ya existe
   const addToCart = (product, quantity) => {
     const itemInCart = cart.find((item) => item.id === product.id);
+    const cantidad = Number(quantity);
+    const stock = Number(product.stock);
+    const cantidadActual = itemInCart?.quantity ?? 0;
+
+    if (
+      !Number.isInteger(cantidad) ||
+      cantidad <= 0 ||
+      !Number.isInteger(stock) ||
+      cantidadActual + cantidad > stock
+    ) {
+      return false;
+    }
 
     if (itemInCart) {
-      const updatedCart = cart.map((item) =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + quantity }
-          : item,
+      setCart((prevCart) =>
+        prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + cantidad }
+            : item,
+        ),
       );
-      setCart(updatedCart);
     } else {
-      setCart((prevCart) => [...prevCart, { ...product, quantity }]);
+      setCart((prevCart) => [...prevCart, { ...product, quantity: cantidad }]);
     }
+
+    return true;
+  };
+
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
   };
 
   // Vaciar carrito
@@ -50,6 +69,7 @@ export const CartProvider = ({ children }) => {
       value={{
         cart,
         addToCart,
+        removeFromCart,
         clearCart,
         getCartQuantity,
         getCartTotal,

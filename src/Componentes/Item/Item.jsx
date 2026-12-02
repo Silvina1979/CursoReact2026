@@ -21,8 +21,15 @@ function Item({ id, nombre, precio, imagen, stock }) {
   };
   const handleagregarAlCarrito = () => {
     if (cantidad > 0) {
-      addToCart({ id, nombre, precio, imagen, stock }, cantidad);
-      alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
+      const agregado = addToCart(
+        { id, nombre, precio, imagen, stock },
+        cantidad,
+      );
+      if (agregado) {
+        alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
+      } else {
+        alert("La cantidad solicitada supera el stock disponible.");
+      }
     }
   };
 

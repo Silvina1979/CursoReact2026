@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 //import styles from "./Cart.module.css";
 
 function Cart() {
-  const { cart, clearCart, getCartTotal } = useCart();
+  const { cart, removeFromCart, clearCart, getCartTotal } = useCart();
 
   if (cart.length === 0) {
     return (
@@ -44,6 +44,13 @@ function Cart() {
               <p>
                 <strong>Subtotal: ${item.precio * item.quantity}</strong>
               </p>
+              <button
+                type="button"
+                onClick={() => removeFromCart(item.id)}
+                aria-label={`Quitar ${item.nombre} del carrito`}
+              >
+                Quitar
+              </button>
             </div>
           </div>
         ))}

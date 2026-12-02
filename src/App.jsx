@@ -1,8 +1,7 @@
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import Layout from "./Componentes/Layout/Layout.jsx";
 import ItemListContainer from "./Componentes/Item/ItemListContainer.jsx";
-import FormularioContainer from "./Componentes/Formulario/FormularioContainer/FormularioContainer.jsx";
 import EquipoContainer from "./Componentes/Equipo/EquipoContainer.jsx";
 import ItemDetalle from "./Componentes/Item/ItemDetalle.jsx";
 import Cart from "./Componentes/Cart/Cart.jsx";
@@ -90,7 +89,7 @@ function App() {
           path="/nuevo"
           element={
             <ProtectedRoutes rolesPermitidos={["admin"]}>
-              <FormularioContainer />
+              <Navigate to="/gestion" replace />
             </ProtectedRoutes>
           }
         />
